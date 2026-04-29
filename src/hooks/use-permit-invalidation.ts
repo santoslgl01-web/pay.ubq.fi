@@ -67,8 +67,14 @@ export function usePermitInvalidation({
           throw new Error(`Invalidation failed with status: ${receipt.status}`);
         }
 
-        setPermits((prev) => prev.map((p) => (p.signature === permit.signature ? { ...p, status: "Claimed", isNonceUsed: true, transactionHash: txHash } : p)));
-        updatePermitStatusCache(permit.signature, { status: "Claimed", isNonceUsed: true, transactionHash: txHash });
+        setPermits((prev) =>
+          prev.map((p) =>
+            p.signature === permit.signature
+              ? { ...p, status: "Claimed", isNonceUsed: true, transactionHash: txHash, invalidation: txHash }
+              : p
+          )
+        );
+        updatePermitStatusCache(permit.signature, { status: "Claimed", isNonceUsed: true, transactionHash: txHash, invalidation: txHash });
 
         setIsInvalidating((prev) => ({ ...prev, [permitKey]: false }));
         return { success: true, txHash };
@@ -160,11 +166,15 @@ export function usePermitInvalidation({
           txHashes.push(String(txHash));
 
           setPermits((prev) =>
-            prev.map((p) => (groupPermitKeys.includes(p.signature) ? { ...p, status: "Claimed", isNonceUsed: true, transactionHash: String(txHash) } : p))
+            prev.map((p) =>
+              groupPermitKeys.includes(p.signature)
+                ? { ...p, status: "Claimed", isNonceUsed: true, transactionHash: String(txHash), invalidation: String(txHash) }
+                : p
+            )
           );
 
           for (const key of groupPermitKeys) {
-            updatePermitStatusCache(key, { status: "Claimed", isNonceUsed: true, transactionHash: String(txHash) });
+            updatePermitStatusCache(key, { status: "Claimed", isNonceUsed: true, transactionHash: String(txHash), invalidation: String(txHash) });
           }
         } catch (error) {
           console.error("Failed to batch invalidate permits:", error);

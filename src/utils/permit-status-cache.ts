@@ -4,6 +4,7 @@ export type PermitStatusOverride = {
   status?: PermitData["status"];
   isNonceUsed?: boolean;
   transactionHash?: string;
+  invalidation?: string | null;
   updatedAt: number;
 };
 
@@ -36,6 +37,7 @@ export function loadPermitStatusCache(walletAddress: string): PermitStatusCache 
         status: record.status,
         isNonceUsed: record.isNonceUsed,
         transactionHash: record.transactionHash,
+        invalidation: record.invalidation,
         updatedAt: record.updatedAt,
       };
     }
@@ -67,6 +69,7 @@ export function upsertPermitStatusOverride(
     status: patch.status !== undefined ? patch.status : previous?.status,
     isNonceUsed: patch.isNonceUsed !== undefined ? patch.isNonceUsed : previous?.isNonceUsed,
     transactionHash: patch.transactionHash !== undefined ? patch.transactionHash : previous?.transactionHash,
+    invalidation: patch.invalidation !== undefined ? patch.invalidation : previous?.invalidation,
     updatedAt: patch.updatedAt ?? Date.now(),
   };
 
@@ -82,5 +85,6 @@ export function applyPermitStatusOverrides(permit: PermitData, cache: PermitStat
     ...(override.status !== undefined && { status: override.status }),
     ...(override.isNonceUsed !== undefined && { isNonceUsed: override.isNonceUsed }),
     ...(override.transactionHash !== undefined && { transactionHash: override.transactionHash }),
+    ...(override.invalidation !== undefined && { invalidation: override.invalidation }),
   };
 }

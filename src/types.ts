@@ -48,6 +48,7 @@ export interface PermitData {
   claimStatus?: "Idle" | "Pending" | "Success" | "Error";
   claimError?: string;
   transactionHash?: string; // Store claim tx hash
+  invalidation?: string | null; // Store self-invalidation tx hash
 
   // Frontend-specific checks for prerequisites (balance/allowance)
   ownerBalanceSufficient?: boolean;

@@ -167,6 +167,7 @@ export async function mapDbPermitToPermitDataWithIssues({
     partner: ownerAddressStr ? { wallet: { address: ownerAddressStr } } : undefined,
     claimStatus: "Idle",
     status: "Fetching",
+    invalidation: permit.invalidation ?? null,
     ...(permit.created && { created_at: permit.created }),
   };
 

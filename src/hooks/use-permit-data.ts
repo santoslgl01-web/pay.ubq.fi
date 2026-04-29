@@ -286,6 +286,7 @@ export function usePermitData({ address, isConnected, preferredRewardTokenAddres
         status: statusUpdate.status,
         isNonceUsed: statusUpdate.isNonceUsed,
         transactionHash: statusUpdate.transactionHash,
+        invalidation: statusUpdate.invalidation,
       });
 
       const normalizedKey = permitKey.toLowerCase();
